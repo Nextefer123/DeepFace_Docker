@@ -1,0 +1,8 @@
+# Detener el contenedor si está corriendo
+docker stop $(docker ps -q --filter ancestor=deepface-service)
+
+# Reconstruir la imagen
+docker build --no-cache -t deepface_service .
+
+# Ejecutar el contenedor nuevamente
+docker run -p 8001:8001 deepface-service
